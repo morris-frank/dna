@@ -9,6 +9,7 @@
   <link id="favicon"
         rel="icon"
         href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F3EFEA'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rock+Salt&text=Maurice%20Frank&display=swap">
   <style>
     :root {
       --bg: #F3EFEA;
@@ -300,6 +301,31 @@
       color: var(--fg);
     }
 
+    /* Maker's mark, shared across Maurice's apps: "by" + signature in Rock Salt, linked home. */
+    .mf-badge {
+      position: fixed;
+      bottom: 20px;
+      right: 60px;
+      font-size: 12px;
+      letter-spacing: .02em;
+      color: var(--dim);
+      text-decoration: none;
+      opacity: .6;
+      transition: opacity .2s ease;
+    }
+
+    .mf-badge:hover {
+      opacity: 1;
+      text-decoration: underline;
+      text-decoration-thickness: .5px;
+    }
+
+    .mf-badge span {
+      font-family: "Rock Salt", cursive;
+      font-size: 11px;
+      text-transform: none;
+    }
+
     .hint {
       color: var(--dim);
       font-size: 11px;
@@ -330,6 +356,10 @@
 
       #repo {
         right: 14px;
+      }
+
+      .mf-badge {
+        right: 50px;
       }
 
       #coord {
@@ -369,6 +399,9 @@
       </div>
     </div>
   </div>
+  <a class="mf-badge"
+     href="https://maurice-frank.com/"
+     rel="author">by <span>Maurice Frank</span></a>
   <a id="repo"
      href="https://github.com/morris-frank/dna"
      target="_blank"
