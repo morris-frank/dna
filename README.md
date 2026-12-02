@@ -95,8 +95,8 @@ does not read the consensus. `worker/gate.test.mjs` pins the behaviour.
 
 ## deploy
 
-pushes to `main` deploy via `.github/workflows/deploy.yml`, which needs
-`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in repo secrets.
+pushes to `main` deploy through Cloudflare Workers Builds (the git integration
+on the `dna` Worker), which runs `npx wrangler deploy`. No repo secrets.
 
 the artifacts are uploaded once, by hand — wrangler caps a single object at
 315 mb, so the 3.1 gb consensus needs a multipart client against the s3 endpoint:
