@@ -8,14 +8,23 @@
   <title>maurice-frank</title>
   <link id="favicon"
         rel="icon"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F3EFEA'/%3E%3C/svg%3E">
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rock+Salt&text=Maurice%20Frank&display=swap">
   <style>
     :root {
-      --bg: #F3EFEA;
-      --fg: #2D2825;
-      --dim: #8C7E72;
-      --mono-font: "Spectral";
+      --bg: #FFFFFF;
+      --fg: #111111;
+      --dim: #767676;
+      --mono-font: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #181818;
+        --fg: #F2F2F2;
+        --dim: #8C8C8C;
+      }
     }
 
     * {
@@ -39,17 +48,6 @@
       background: var(--bg);
     }
 
-    #stage::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      opacity: 0.05;
-      mix-blend-mode: multiply;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-size: 256px 256px;
-    }
 
     canvas {
       position: relative;
@@ -188,7 +186,7 @@
       left: 52px;
       right: 0;
       height: 1px;
-      background: linear-gradient(90deg, rgba(45, 40, 37, 0), rgba(45, 40, 37, 0.12), rgba(45, 40, 37, 0));
+      background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--fg) 12%, transparent), transparent);
       transform: translateX(24px);
       opacity: .65;
       animation: attraction-incoming 1.8s ease-in-out infinite;
@@ -246,7 +244,7 @@
       position: relative;
       margin-top: 8px;
       height: 1px;
-      background: rgba(45, 40, 37, 0.08);
+      background: color-mix(in oklab, var(--fg) 8%, transparent);
       overflow: hidden;
     }
 
@@ -254,7 +252,7 @@
       position: absolute;
       inset: 0 auto 0 0;
       width: calc(var(--attraction-progress) * 100%);
-      background: rgba(45, 40, 37, 0.6);
+      background: color-mix(in oklab, var(--fg) 60%, transparent);
       transform-origin: left center;
     }
 
@@ -429,9 +427,9 @@
     (() => {
       "use strict";
 
-      const COLORS = { A: "#74b27f", C: "#57add1", G: "#ce9360", T: "#D78A7A" };
+      const COLORS = { A: "#2E9E5B", C: "#1F7AE0", G: "#E8A317", T: "#E5484D" };
       const COMP = { A: "T", T: "A", C: "G", G: "C" };
-      const N_COLOR = "#51463E";
+      const N_COLOR = "#767676";
       const PAGE_TITLE = document.title;
       const baseColor = (ch) => COLORS[ch] || N_COLOR;
       const complement = (ch) => COMP[ch] || "N";
@@ -1172,12 +1170,13 @@
       let CELL = 33;
       const CURSOR_FRAC = 0.72;
       const CURSOR_GAP = 3;
-      const CURSOR_FG_COLOR = "#2D2825";
-      const CURSOR_COMPLETE_COLOR = "#ce9360";
-      const BG_COLOR = "#F3EFEA";
-      const DIM_COLOR = "#8C7E72";
-      const WHITE_COLOR = "#ffffff";
-      const BACKBONE_MIX_PCT = 9.5;
+      const DARK = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const CURSOR_FG_COLOR = DARK ? "#F2F2F2" : "#111111";
+      const CURSOR_COMPLETE_COLOR = CURSOR_FG_COLOR;
+      const BG_COLOR = DARK ? "#181818" : "#FFFFFF";
+      const DIM_COLOR = DARK ? "#8C8C8C" : "#767676";
+      const WHITE_COLOR = BG_COLOR;
+      const BACKBONE_MIX_PCT = 70;
       const MIN_FG_PCT = 95;
       const MONO_MAX_PCT = 10;
       const narrowMq = window.matchMedia("(max-width: 640px)");
@@ -1191,8 +1190,8 @@
       let animCursorHalf = 50;
       let BASE_DOT = 3.2;
       let BAR_WIDTH = 2.2;
-      let BACKBONE_WIDTH = 8;
-      const FONT_FAMILY = '"Spectral"';
+      let BACKBONE_WIDTH = 1.25;
+      const FONT_FAMILY = '"Atkinson Hyperlegible Next", system-ui, sans-serif';
       let FONT = `400 11px ${FONT_FAMILY}`;
       let CHAR_FONT = `400 33px ${FONT_FAMILY}`;
       let PHASE = (Math.PI * 2) / HELIX_PERIOD;
@@ -1297,7 +1296,7 @@
         HELIX_AMP = amp;
         BASE_DOT = Math.max(4.8, HELIX_AMP * 0.1);
         BAR_WIDTH = Math.max(3, HELIX_AMP * 0.052);
-        BACKBONE_WIDTH = Math.max(BASE_DOT * 2.6, HELIX_AMP * 0.22);
+        BACKBONE_WIDTH = Math.max(1.25, HELIX_AMP * 0.03);
         const fontPx = Math.round(Math.max(11, HELIX_AMP * 0.21));
         const labelPx = Math.round(Math.max(10, HELIX_AMP * 0.19));
         const charPx = labelPx * 3;
