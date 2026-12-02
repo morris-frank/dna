@@ -17,6 +17,7 @@
       --fg: #111111;
       --dim: #767676;
       --mono-font: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+      color-scheme: light dark;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -427,7 +428,7 @@
     (() => {
       "use strict";
 
-      const COLORS = { A: "#2E9E5B", C: "#1F7AE0", G: "#E8A317", T: "#E5484D" };
+      const COLORS = { A: "oklch(0.67 0.13 150)", C: "oklch(0.67 0.13 245)", G: "oklch(0.67 0.13 85)", T: "oklch(0.67 0.13 38.75)" };
       const COMP = { A: "T", T: "A", C: "G", G: "C" };
       const N_COLOR = "#767676";
       const PAGE_TITLE = document.title;
@@ -1170,12 +1171,17 @@
       let CELL = 33;
       const CURSOR_FRAC = 0.72;
       const CURSOR_GAP = 3;
-      const DARK = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const CURSOR_FG_COLOR = DARK ? "#F2F2F2" : "#111111";
-      const CURSOR_COMPLETE_COLOR = CURSOR_FG_COLOR;
-      const BG_COLOR = DARK ? "#181818" : "#FFFFFF";
-      const DIM_COLOR = DARK ? "#8C8C8C" : "#767676";
-      const WHITE_COLOR = BG_COLOR;
+      // Follow the system appearance live, like maurice-frank.com.
+      const darkMq = window.matchMedia("(prefers-color-scheme: dark)");
+      let CURSOR_FG_COLOR, CURSOR_COMPLETE_COLOR, BG_COLOR, DIM_COLOR, WHITE_COLOR;
+      const applyScheme = () => {
+        const dark = darkMq.matches;
+        CURSOR_FG_COLOR = CURSOR_COMPLETE_COLOR = dark ? "#F2F2F2" : "#111111";
+        BG_COLOR = WHITE_COLOR = dark ? "#181818" : "#FFFFFF";
+        DIM_COLOR = dark ? "#8C8C8C" : "#767676";
+      };
+      applyScheme();
+      darkMq.addEventListener("change", applyScheme);
       const BACKBONE_MIX_PCT = 70;
       const MIN_FG_PCT = 95;
       const MONO_MAX_PCT = 10;
@@ -1594,17 +1600,11 @@
         const c1 = baseColor(ch);
         const c2 = baseColor(complement(ch));
 
-        const mid = (top + bot) / 2;
         ctx.lineWidth = BAR_WIDTH;
         ctx.lineCap = "round";
-        ctx.strokeStyle = colorMix(BG_COLOR, c1, fgPct);
+        ctx.strokeStyle = colorMix(BG_COLOR, cursorStrokeColor(), fgPct * 0.3);
         ctx.beginPath();
         ctx.moveTo(x, top);
-        ctx.lineTo(x, mid);
-        ctx.stroke();
-        ctx.strokeStyle = colorMix(BG_COLOR, c2, fgPct);
-        ctx.beginPath();
-        ctx.moveTo(x, mid);
         ctx.lineTo(x, bot);
         ctx.stroke();
 
