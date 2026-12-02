@@ -152,17 +152,6 @@
       color: var(--dim);
     }
 
-    #title {
-      position: fixed;
-      top: 18px;
-      left: 22px;
-      color: var(--dim);
-      font-size: 16px;
-      font-weight: 400;
-      letter-spacing: .04em;
-      pointer-events: none;
-    }
-
     #attraction {
       position: fixed;
       left: 22px;
@@ -304,8 +293,8 @@
     /* Maker's mark, shared across Maurice's apps: "by" + signature in Rock Salt, linked home. */
     .mf-badge {
       position: fixed;
-      bottom: 20px;
-      right: 60px;
+      top: 18px;
+      left: 22px;
       font-size: 12px;
       letter-spacing: .02em;
       color: var(--dim);
@@ -322,7 +311,7 @@
 
     .mf-badge span {
       font-family: "Rock Salt", cursive;
-      font-size: 11px;
+      font-size: 18px;
       text-transform: none;
     }
 
@@ -336,10 +325,6 @@
       #hud-top-right {
         top: 14px;
         right: 3px;
-      }
-
-      #title {
-        left: 14px;
       }
 
       #attraction {
@@ -359,7 +344,7 @@
       }
 
       .mf-badge {
-        right: 50px;
+        left: 14px;
       }
 
       #coord {
@@ -375,7 +360,6 @@
 
 <body>
   <div id="stage"><canvas id="c"></canvas></div>
-  <div id="title">maurice-frank</div>
   <div id="attraction">
     <div id="attractionIcon"
          aria-hidden="true">
