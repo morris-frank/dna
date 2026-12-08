@@ -6,9 +6,7 @@
   <meta name="viewport"
         content="width=device-width, initial-scale=1, maximum-scale=1">
   <title>maurice-frank</title>
-  <link id="favicon"
-        rel="icon"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="icon.png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rock+Salt&text=Maurice%20Frank&display=swap">
   <style>
@@ -1055,56 +1053,8 @@
       }
 
       // --- browser chrome ----------------------------------------------------
-      const favicon = document.getElementById("favicon");
-      const defaultFaviconHref = favicon ? favicon.href : "";
-      const faviconCanvas = document.createElement("canvas");
-      faviconCanvas.width = 64;
-      faviconCanvas.height = 64;
-      const faviconCtx = faviconCanvas.getContext("2d");
       let lastChromeUpdate = 0;
       let lastTitleText = "";
-      let lastFaviconKey = "";
-
-      function drawFavicon(bases) {
-        if (!favicon || !faviconCtx || !bases) return;
-        const key = bases.slice(-16);
-        if (key === lastFaviconKey) return;
-        lastFaviconKey = key;
-
-        faviconCtx.clearRect(0, 0, 64, 64);
-        faviconCtx.fillStyle = BG_COLOR;
-        faviconCtx.fillRect(0, 0, 64, 64);
-
-        const cells = 4;
-        const cell = 64 / cells;
-        const padded = key.padStart(cells * cells, "N").slice(-cells * cells);
-        for (let i = 0; i < padded.length; i++) {
-          const ch = padded[i];
-          const x = (i % cells) * cell;
-          const y = Math.floor(i / cells) * cell;
-          faviconCtx.fillStyle = baseColor(ch);
-          faviconCtx.fillRect(x, y, cell, cell);
-
-          faviconCtx.fillStyle = baseColor(complement(ch));
-          faviconCtx.beginPath();
-          faviconCtx.moveTo(x + cell, y);
-          faviconCtx.lineTo(x + cell, y + cell);
-          faviconCtx.lineTo(x, y + cell);
-          faviconCtx.closePath();
-          faviconCtx.fill();
-        }
-
-        faviconCtx.strokeStyle = BG_COLOR;
-        faviconCtx.lineWidth = 4;
-        faviconCtx.strokeRect(2, 2, 60, 60);
-        faviconCtx.strokeStyle = CURSOR_FG_COLOR;
-        faviconCtx.lineWidth = 3;
-        faviconCtx.beginPath();
-        faviconCtx.moveTo(48, 5);
-        faviconCtx.lineTo(48, 59);
-        faviconCtx.stroke();
-        favicon.href = faviconCanvas.toDataURL("image/png");
-      }
 
       function browserChromeIndex() {
         if (M.maxRevealed <= 0) return 0;
@@ -1118,10 +1068,6 @@
         if (!M.streamLive || M.complete || !M.n || !M.bases.length) {
           if (document.title !== PAGE_TITLE) document.title = PAGE_TITLE;
           lastTitleText = "";
-          if (favicon && defaultFaviconHref && favicon.href !== defaultFaviconHref) {
-            favicon.href = defaultFaviconHref;
-            lastFaviconKey = "";
-          }
           return;
         }
 
@@ -1134,9 +1080,6 @@
             document.title = titleText;
           }
         }
-
-        const iconBases = basesAround(idx, 7, 8);
-        drawFavicon(iconBases);
       }
 
       // --- view mode ---------------------------------------------------------
